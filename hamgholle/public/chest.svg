@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 132 112">
+<defs><linearGradient id="lid" x2="0" y2="1"><stop stop-color="#ffbb41"/><stop offset="1" stop-color="#f68133"/></linearGradient><linearGradient id="metal" x2=".35" y2="1"><stop stop-color="#fff19a"/><stop offset="1" stop-color="#ffbc34"/></linearGradient></defs>
+<ellipse cx="66" cy="101" rx="53" ry="7" fill="#df8824" opacity=".18"/>
+<g transform="rotate(-6 65 56)"><rect x="15" y="29" width="102" height="70" rx="10" fill="#9f4d24"/><path d="M16 54H116V86Q116 96 105 96H26Q16 96 16 86Z" fill="#d76b29"/>
+<path d="M14 55V43Q14 21 31 21H101Q118 21 118 43V55Z" fill="url(#lid)"/>
+<path d="M39 26H94M35 36H91" stroke="#fff5b9" stroke-width="3" stroke-linecap="round" opacity=".52"/>
+<path d="M23 96V39Q23 23 33 22H45Q35 27 35 42V96M97 96V39Q97 24 87 22H99Q109 27 109 42V96" fill="url(#metal)"/>
+<rect x="11" y="49" width="110" height="12" rx="4" fill="#9d4e27"/>
+<rect x="11" y="46" width="110" height="10" rx="3" fill="#ffd65c"/>
+<path d="M66 33 86 44V63L66 78 46 63V44Z" fill="#c37022"/>
+<path d="M66 30 86 42V60L66 74 46 60V42Z" fill="url(#metal)"/>
+<path d="M66 38 78 49 66 65 54 49Z" fill="#455de4"/><path d="M66 38V53L54 49Z" fill="#b0eeff"/>
+<g fill="#d78a32"><circle cx="29" cy="85" r="3"/><circle cx="103" cy="85" r="3"/></g></g>
+<path d="M16 5 20 15 30 19 20 23 16 33 12 23 2 19 12 15ZM116 2 119 9 127 12 119 15 116 22 113 15 106 12 113 9Z" fill="#ffa51d"/></svg>

@@ -1,0 +1,32 @@
+{
+  "name": "hamgholle",
+  "version": "2.0.0",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "vite build",
+    "start": "node server.js",
+    "test": "node --test tests/*.test.js",
+    "admin": "node admin.js",
+    "test:browser": "node tests/flows.mjs && node tests/club-flow.mjs && node tests/journey-flow.mjs && node tests/planner-flow.mjs && node tests/access-flow.mjs && node tests/device-flow.mjs && node tests/experience-flow.mjs",
+    "backup": "node backup.js",
+    "benchmark": "node tests/scale.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/vazirmatn": "^5.3.1",
+    "lucide-react": "^1.94.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.1",
+    "prettier": "^3.10.3",
+    "vite": "^8.4.4"
+  },
+  "optionalDependencies": {
+    "web-push": "3.6.7"
+  }
+}

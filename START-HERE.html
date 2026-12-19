@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شروع هم‌قله | راه‌اندازی شخصی و گروهی</title>
+<style>
+@font-face{font-family:vazir;src:url('hamgholle/dist/assets/vazirmatn-arabic-wght-normal-Cafbb7Zc.woff2') format('woff2')}
+*{box-sizing:border-box}body{background:#f4f7fd;color:#192947;font:16px/2 vazir,Tahoma,sans-serif;margin:0 auto;padding:20px;max-width:800px}h1,h2,p{margin:0 0 12px}h1{font-size:30px}h2{font-size:21px}header,section{padding:clamp(15px,4vw,30px);background:white;border-radius:22px;margin-bottom:18px;border:1px solid #dde5f6}header{background:#eaf1ff url('hamgholle/dist/peak.svg') left bottom/auto 100% no-repeat}header>div{background:#eaf1ffef;width:fit-content;max-width:100%;padding:14px 20px;border-radius:16px}a{color:#2545bf;text-underline-offset:4px}a.action{display:inline-block;color:white;background:#324fda;padding:9px 18px;border-radius:12px;text-decoration:none}code,bdi{direction:ltr;unicode-bidi:isolate;overflow-wrap:anywhere}code{font:15px/1.8 monospace;background:#eff4fe;border-radius:6px;padding:2px 5px;display:inline-block;max-width:100%}ol{padding-inline-start:25px}li{margin-bottom:14px}small{color:#43577d}aside{background:#fdf6e8;border-radius:12px;padding:14px;color:#64461d}footer{padding-bottom:30px;font-size:14px}summary{cursor:pointer;color:#2545bf;font-weight:700}
+</style>
+<header><div><small>هم‌قله ۲ • راهنمای راه‌اندازی</small><h1>گروه مطالعه‌ات را بساز</h1>
+<a class="action" href="Hamgholle-Demo.html">دیدن نمونهٔ آفلاین با اطلاعات ساختگی</a></div></header>
+<section>
+<h2>اول روش اجرا را انتخاب کن</h2>
+<p>فایل فشرده را روی کامپیوتر در یک پوشهٔ شخصی استخراج کن. در ویندوز ۱۰ یا ۱۱ فایل <code>Start-Windows.cmd</code> و در مک یا لینوکس <code>Start-Mac-Linux.command</code> را اجرا کن. فقط یکی از عددهای انگلیسی پایین را بزن و Enter را فشار بده.</p>
+<p><b>۱ · آزمایش گروهی بدون حساب میزبانی</b><br>یک لینک موقت اینترنتی می‌گیری. تا وقتی این برنامه و اتصال کامپیوتر برقرارند، اعضا می‌توانند از راه دور وارد شوند. آدرس در اجرای بعد تغییر می‌کند. اطلاعات در همین پوشه می‌ماند.</p>
+<p><b>۲ · گروه با نشانی ثابت</b><br>فقط برای مدیر یک حساب رایگان Cloudflare لازم است. سایت و داده‌های گروه در حساب او می‌مانند. کامپیوتر بعد از انتشار می‌تواند خاموش شود. این روش برای دورهٔ واقعی مناسب‌تر است.</p>
+<p><b>۳ · فقط روی همین دستگاه</b><br>مرورگر را روی <code>http://127.0.0.1:3000</code> باز کن. این حالت لینک اینترنتی ندارد. برای بستن برنامهٔ محلی یا موقت کلیدهای <bdi>Ctrl+C</bdi> را بزن.</p>
+<aside>گزینه‌های ۱ و ۳ از همان پایگاه محلی استفاده می‌کنند. اطلاعات، دعوت‌ها و حساب‌های آن‌ها به گزینهٔ ۲ منتقل نمی‌شوند. برای شروع دورهٔ اصلی از همان ابتدا گزینهٔ ۲ را انتخاب کن.</aside>
+</section>
+<section><h2>روش ۱ · بدون ثبت‌نام در سرویس میزبانی</h2>
+<ol><li>عدد <bdi>1</bdi> را وارد کن. بار اول فایل رسمی اتصال Cloudflare دانلود می‌شود. صبر کن تا <code>GROUP URL</code> و نشانی با پایان <bdi>trycloudflare.com</bdi> را ببینی.</li>
+<li>نشانی را در مرورگر باز کن. ممکن است برقراری اتصال کمی طول بکشد. گزینهٔ «ساخت گروه» را بزن و کد مدیر را که کنار <code>PRIVATE OWNER CODE</code> دیده می‌شود وارد کن.</li>
+<li>برای هر نفر از «مدیریت گروه» یک کد دعوت بساز. تنها نشانی گروه و کد همان فرد را برایش بفرست. در اجرای بعد همه با نشانی تازه و نام کاربری و رمز قبلی وارد می‌شوند.</li></ol>
+<p>صفحهٔ ورود در اینترنت در دسترس هر دارندهٔ نشانی است. عضویت نیاز به دعوت دارد. این اتصال آزمایشی از شبکهٔ Cloudflare می‌گذرد، تضمین پایداری ندارد و ممکن است روی برخی شبکه‌ها برقرار نشود. برای آزمایش از اطلاعات غیرحساس استفاده کن. پس از توقف، لینک قبلی را کنار بگذار.</p></section>
+<section><h2>روش ۲ · یک بار انتشار با نشانی ثابت</h2>
+<ol><li>در <a href="https://dash.cloudflare.com/sign-up">Cloudflare</a> با ایمیل خودت یک حساب شخصی رایگان بساز و ایمیل را تأیید کن. اگر از قبل حساب رایگان داری، همان کافی است. خرید دامنه، وارد کردن سایت قدیمی و انتخاب طرح پولی لازم نیست. اگر با درخواست پرداخت روبه‌رو شدی ادامه نده.</li>
+<li>عدد <bdi>2</bdi> را در راه‌انداز انتخاب کن. این کار برنامه را در حساب تو منتشر می‌کند. ابزار رسمی Wrangler دانلود می‌شود و برای دریافت اجازهٔ انتشار مرورگر را باز می‌کند. حساب درست را انتخاب کن و فقط در صفحهٔ رسمی Cloudflare اجازه بده. اگر نام زیردامنه خواست، یک نام لاتین آزاد برای <bdi>workers.dev</bdi> انتخاب کن.</li>
+<li>بعد از پیام موفقیت، لینکی با پسوند <code>workers.dev</code> را باز کن. کد خصوصی نمایش‌داده‌شده در همان پنجره فقط برای «ساخت گروه» است. آن را برای اعضا نفرست. اگر ساخت اولیه را بیش از هفت روز عقب انداختی، گزینهٔ ۲ را از همان پوشه دوباره اجرا کن.</li>
+<li>از «مدیریت گروه» کدهای دعوت مجزا بساز. هر عضو روی گوشی به نشانی سایت می‌رود و «ثبت‌نام با دعوت» را می‌زند. برای نصب روی گوشی از «افزودن به صفحهٔ اصلی» مرورگر استفاده کن.</li>
+</ol>
+<aside>از همان پوشه برای انتشار مجدد استفاده کن. پوشهٔ <bdi>private</bdi> شناسهٔ سرویس و کد راه‌اندازی را نگه می‌دارد. نسخهٔ تازهٔ فایل فشرده یک سایت جدا می‌سازد. حذف سایت یا فضای ذخیره‌سازی در پنل می‌تواند داده‌های گروه را از بین ببرد.</aside></section>
+<section>
+<h2>پیش از ورود اعضای واقعی</h2>
+<p>ثبت‌نام، بازیابی حساب و گزارش روزانه را با دو حساب امتحان کن. کد بازیابی را جای امن نگه دار. یادداشت شخصی فقط در حساب عضو نمایش داده می‌شود. انتشار تجربه و منبع در پاتوق جداگانه انجام می‌شود. اعلان‌های زمان‌بندی‌شدهٔ دستگاه در این بسته فعال نیستند.</p>
+<details><summary>دانلودهای خودکار، نگهداری و رفع اشکال</summary>
+<p>اگر Node.js نسخهٔ ۲۴ یا جدیدتر موجود نباشد، راه‌انداز نسخهٔ قابل‌حمل ۲۴ را از nodejs.org می‌گیرد و پیش از استخراج صحت فایل را کنترل می‌کند. گزینهٔ ۱ برنامهٔ cloudflared را از انتشار رسمی GitHub می‌گیرد و بررسی می‌کند. گزینهٔ ۲ از npm و Wrangler به همراه فایل قفل نسخه‌ها استفاده می‌کند. اینترنت و فضای خالی کافی لازم است. اگر سیستم‌عامل اجازهٔ اجرا نداد، تنظیمات امنیتی را خاموش نکن. اگر Node.js 24 داری در پوشهٔ اصلی بسته می‌توانی <code>node launch.mjs</code> را اجرا کنی.</p>
+<p>اگر لینک آزمایشی باز نشد، پنجرهٔ برنامه، اتصال اینترنت و دسترسی به Cloudflare را بررسی کن. اگر از قبل فایل پیکربندی cloudflared داری، Quick Tunnel ممکن است اجرا نشود. از گزینهٔ ۳ برای امتحان روی کامپیوتر استفاده کن.</p>
+<p>برای پشتیبان‌گیری محلی، پس از توقف برنامه از پوشهٔ <bdi>local-data</bdi> یک کپی امن بگیر. فقط فایل ZIP اولیه را بایگانی کن. پوشهٔ استفاده‌شده را برای دیگران نفرست. اطلاعات بانکی، رمز و کدهای خصوصی را در چت وارد نکن. ظرفیت رایگان محدود است و با رسیدن به سقف، بعضی درخواست‌ها ممکن است رد شوند.</p>
+</details>
+</section>
+<footer>منابع رسمی · <a href="https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/">اتصال موقت بدون حساب</a> · <a href="https://www.cloudflare.com/products/workers/">Workers بدون کارت</a> · <a href="https://developers.cloudflare.com/durable-objects/platform/pricing/">سقف رایگان پایگاه داده</a></footer>
+</html>

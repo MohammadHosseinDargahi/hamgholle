@@ -1,0 +1,395 @@
+.planShortcut,
+.planNudge {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 11px;
+  background: light-dark(#e7efff, #273550);
+  color: light-dark(#2543bd, #b3c4ff);
+  border-radius: 16px;
+  padding: 14px 18px;
+  text-align: start;
+}
+.planShortcut span {
+  color: light-dark(#435485, #b3c4ff);
+  font-size: 13px;
+  font-weight: 500;
+}
+.planShortcut svg:last-child,
+.planNudge button:last-child {
+  margin-inline-start: auto;
+}
+.planNudge {
+  margin-bottom: 16px;
+  background: light-dark(#fff4d9, #423545);
+  color: light-dark(#803e00, #ffd58c);
+  overflow-wrap: anywhere;
+}
+.planLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: var(--gap);
+}
+.planColumn,
+.planGift,
+.coachBox,
+.adminSummary,
+.planDay {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+  grid-template-columns: minmax(0, 1fr);
+}
+.planWeek {
+  padding: 16px 20px;
+}
+.planToday {
+  flex-direction: column;
+  gap: 0;
+  line-height: 1.7;
+}
+.planToday small {
+  color: var(--blue);
+  font-weight: 500;
+}
+.weekChoice {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 9px;
+  margin-top: 13px;
+}
+.weekChoice button {
+  display: grid;
+  gap: 4px;
+  border-radius: 14px;
+  padding: 10px 2px;
+  background: light-dark(#f6f8fd, #273550);
+  color: light-dark(#596781, var(--quiet));
+  font-size: 13px;
+}
+.weekChoice button b {
+  font-size: 19px;
+  color: var(--ink);
+}
+.weekChoice button i {
+  border-radius: 50%;
+  width: 6px;
+  height: 6px;
+  justify-self: center;
+}
+.weekChoice button .hasStudy {
+  background: #009e85;
+}
+.weekChoice em {
+  display: none;
+}
+.weekChoice button[aria-pressed="true"] {
+  background: linear-gradient(145deg, #526efd, #3245dc);
+  color: white;
+  box-shadow: 0 4px 9px #334dde24;
+}
+.weekChoice button[aria-pressed="true"] b {
+  color: white;
+}
+.weekChoice button[aria-pressed="true"] i.hasStudy {
+  background: light-dark(#ffe08a, #423545);
+}
+.planDay > p,
+.coachBox > p,
+.planGift > p,
+.adminSummary > p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.9;
+}
+.planDay > p:last-child,
+.coachBox small,
+.adminSummary small {
+  font-size: 12px;
+}
+.sessionLine {
+  padding: 14px 16px;
+  background: light-dark(#f6f8fe, #273550);
+  border-radius: 15px;
+  border-inline-start: 4px solid #4a65ed;
+  display: grid;
+  gap: 7px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.sessionDone {
+  background: light-dark(#edf9f5, #263e43);
+  border-color: #10a384;
+}
+.sessionTime {
+  color: light-dark(#324bc2, #b3c4ff);
+  font-size: 15px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.sessionLine h3,
+.coachBox h3 {
+  font-size: 16px;
+}
+.sessionButtons {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 3px;
+}
+.sessionButtons .icon {
+  background: light-dark(white, var(--panel));
+  color: light-dark(#495b7f, var(--quiet));
+}
+.sessionButtons .light {
+  background: light-dark(#e4eaff, #273550);
+  padding-inline: 12px;
+}
+.sessionButtons button {
+  min-height: 42px;
+}
+.planDay > .link {
+  white-space: normal;
+}
+.planFields,
+.ratingPick {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.planForm select,
+.adminSummary select {
+  appearance: auto;
+  padding: 9px 12px;
+  font-size: 14px;
+  min-height: 42px;
+}
+.planForm fieldset {
+  margin: 0;
+  border: 0;
+  padding: 0;
+  min-width: 0;
+}
+.ratingPick {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin-block: 9px;
+}
+.ratingPick label {
+  cursor: pointer;
+  position: relative;
+}
+.ratingPick input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.ratingPick span {
+  background: var(--bg);
+  border-radius: 12px;
+  text-align: center;
+  line-height: 46px;
+}
+.ratingPick input:focus-visible + span {
+  outline: 2px solid var(--blue);
+}
+.ratingPick input:checked + span {
+  background: var(--blue);
+  color: white;
+}
+.coachBox {
+  background: linear-gradient(
+    light-dark(#e9f8f5, #263e43),
+    light-dark(white, var(--panel)) 42%
+  );
+  gap: 12px;
+}
+.coachHead,
+.adminSummary h2 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.coachHead img {
+  width: 64px;
+}
+.coachHead {
+  color: light-dark(#095c54, #77e3c7);
+}
+.coachBox strong {
+  font-size: 14px;
+}
+.planRule {
+  border-top: 1px solid var(--line);
+  margin-block: 4px;
+}
+.focusBin {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) 30px 56px;
+  gap: 7px;
+  align-items: center;
+  font-size: 12px;
+}
+.focusBin b {
+  text-align: center;
+}
+.focusBin progress {
+  height: 8px;
+  background: light-dark(#e5efef, #273550);
+}
+.focusBin progress::-webkit-progress-value {
+  background: #0b9486;
+}
+.focusBin progress::-webkit-progress-bar {
+  background: light-dark(#e5efef, #273550);
+}
+.coachNote {
+  background: light-dark(#edfaf6, #263e43);
+  border-radius: 13px;
+  padding: 10px 12px;
+  color: light-dark(#0c6359, #77e3c7);
+}
+.planGift {
+  background: linear-gradient(
+    160deg,
+    light-dark(#fff4d6, #423545),
+    light-dark(white, var(--panel)) 74%
+  );
+  gap: 11px;
+}
+.planGift img {
+  width: 78px;
+}
+.planGift .primary {
+  background: #a34c00;
+}
+.noPlan {
+  text-align: center;
+  padding: 26px 5px;
+  color: light-dark(#7182a3, var(--quiet));
+}
+.summaryTiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.summaryTiles div {
+  border-radius: 13px;
+  background: light-dark(#eef3ff, #273550);
+  padding: 10px;
+  font-size: 13px;
+  text-align: center;
+}
+.summaryTiles b {
+  display: block;
+  color: light-dark(#304acc, #b3c4ff);
+  font-size: 22px;
+}
+.installPlan {
+  text-align: center;
+}
+.installPlan p {
+  margin-top: 10px;
+}
+@media (max-width: 980px) {
+  .planLayout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  .planWeek,
+  .planDay,
+  .coachBox,
+  .adminSummary {
+    padding: 14px;
+  }
+  .weekChoice {
+    gap: 4px;
+  }
+  .weekChoice span {
+    display: none;
+  }
+  .weekChoice em {
+    display: block;
+    font-style: normal;
+  }
+  .weekChoice button {
+    font-size: 12px;
+    border-radius: 10px;
+  }
+  .weekChoice button b {
+    font-size: 16px;
+  }
+  .planShortcut {
+    font-size: 14px;
+    gap: 7px;
+    padding: 12px;
+  }
+  .planShortcut span {
+    font-size: 12px;
+  }
+  .planDay .primary {
+    font-size: 13px;
+    padding-inline: 10px;
+  }
+  .planDay h2 {
+    font-size: 16px;
+  }
+  .sessionLine {
+    padding: 12px 10px;
+  }
+  .sessionButtons {
+    gap: 5px;
+  }
+  .sessionButtons .icon {
+    width: 40px;
+    min-height: 42px;
+  }
+  .sessionButtons .light {
+    font-size: 13px;
+    padding: 8px;
+    gap: 5px;
+  }
+  .summaryTiles div {
+    padding: 8px 4px;
+    font-size: 12px;
+  }
+  .adminSummary .weekBars span {
+    font-size: 10px;
+    white-space: nowrap;
+  }
+  .planForm select,
+  .planForm input {
+    font-size: 16px;
+  }
+}
+@media (max-width: 375px) {
+  .planFields {
+    grid-template-columns: 1fr;
+  }
+  .planShortcut span {
+    max-width: 135px;
+  }
+  .planDay .between {
+    flex-wrap: wrap;
+  }
+  .sessionButtons .light {
+    width: 100%;
+  }
+  .sessionButtons {
+    justify-content: space-around;
+  }
+  .planToday {
+    font-size: 13px;
+  }
+}
+.memberFilter {
+  display: block;
+  margin-top: 12px;
+  padding: 10px 12px;
+  appearance: auto;
+  font-size: 14px;
+  min-height: 44px;
+}

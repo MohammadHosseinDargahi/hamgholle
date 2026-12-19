@@ -1,0 +1,118 @@
+:root,
+[data-tone="blue"] {
+  --action: #3753df;
+  --luminous: #a4baff;
+}
+[data-tone="teal"] {
+  --action: #007765;
+  --luminous: #5ddcc2;
+}
+[data-tone="plum"] {
+  --action: #7537c0;
+  --luminous: #d2adff;
+}
+:root {
+  --blue: var(--action);
+  --wash: color-mix(in srgb, var(--blue) 10%, var(--panel));
+  --panel: white;
+  --sky: #eaf1ff;
+  --dawn: #a6caff;
+}
+:root[data-night="true"] {
+  color-scheme: dark;
+  --blue: var(--luminous);
+  --ink: #ebf1ff;
+  --quiet: #b3c1db;
+  --bg: #101725;
+  --panel: #1b263b;
+  --line: #34435e;
+  --sky: #202f52;
+  --dawn: #17203e;
+}
+.primary,
+.planDay[aria-pressed="true"] {
+  background: var(--action);
+  color: white;
+}
+.primary:hover {
+  background: color-mix(in srgb, var(--action) 86%, black);
+}
+progress::-webkit-progress-value {
+  background: linear-gradient(
+    100deg,
+    color-mix(in srgb, var(--blue) 76%, white),
+    var(--blue)
+  );
+}
+nav .active,
+.shortcuts button,
+.light,
+.quickTrip {
+  color: var(--blue);
+  background: var(--wash);
+}
+.sidebase {
+  padding-top: 16px;
+}
+.toast {
+  max-width: 90vw;
+  white-space: normal;
+}
+:root[data-night="true"] .hero {
+  background-image: url(/summit-night.svg);
+}
+:root[data-night="true"] :is(.hero h1, .brand) {
+  color: #f5f8ff;
+}
+:root[data-night="true"] :is(.flag, .light, .quickTrip, .ghost, .link:hover) {
+  color: var(--blue);
+}
+:root[data-night="true"] :is(.hero .ghost, .focus, .icon, .quickTrip, .light) {
+  background: var(--wash);
+  border-color: var(--line);
+}
+:root[data-night="true"] progress::-webkit-progress-bar {
+  background: #415575;
+}
+:root[data-night="true"] dialog {
+  background: var(--panel);
+  color: var(--ink);
+}
+:root[data-night="true"] .toast {
+  background: #def5ff;
+  color: #182542;
+}
+[data-still="true"] .burst {
+  display: none;
+}
+[data-still="true"] *,
+[data-still="true"] *::before,
+[data-still="true"] *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+@media (min-width: 761px) {
+  .sidebase .compactTheme {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .tools .largeTheme {
+    display: none;
+  }
+}
+.ratingPick input:checked + span {
+  background: var(--action);
+}
+@media (max-width: 485px) {
+  .hero .meter b {
+    padding: 1px 5px;
+    border-radius: 7px;
+    background: var(--sky);
+  }
+}
+:root[data-night="true"] .campLink .leagueBadge,
+:root[data-night="true"] .campLink .tier0 {
+  color: #ffbf80;
+}

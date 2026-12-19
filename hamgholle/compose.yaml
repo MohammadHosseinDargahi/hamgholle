@@ -1,0 +1,38 @@
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    init: true
+    read_only: true
+    tmpfs:
+      - /tmp
+    volumes:
+      - db:/app/data
+      - backups:/app/backups
+    env_file:
+      - path: ./push.env
+        required: false
+    environment:
+      PREVIEW: "0"
+      SECURE_COOKIE: "1"
+      DB_FILE: /app/data/pilot.db
+  web:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      app:
+        condition: service_healthy
+    environment:
+      DOMAIN: ${DOMAIN:?Set DOMAIN in .env first}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - certs:/data
+      - config:/config
+volumes:
+  db:
+  backups:
+  certs:
+  config:

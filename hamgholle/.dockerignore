@@ -1,0 +1,10 @@
+**
+!Dockerfile
+!package.json
+!package-lock.json
+!*.js
+!src/
+!src/**
+!dist/
+!dist/**
+dist/*.zip

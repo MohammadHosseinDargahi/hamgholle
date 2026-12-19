@@ -1,0 +1,112 @@
+.options,
+.tour,
+.estimate {
+  display: grid;
+  gap: 14px;
+}
+.options h3,
+.tour h2 {
+  margin: 0;
+}
+.choices {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.choices button {
+  flex-direction: column;
+  gap: 5px;
+  font-size: 14px;
+  background: var(--bg);
+  padding: 12px 4px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.choices button[aria-pressed="true"] {
+  color: var(--blue);
+  border-color: currentColor;
+  background: var(--wash);
+}
+.hue {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  color: white;
+  background: var(--action);
+}
+.startTip,
+.estimate {
+  padding: 10px 14px;
+  background: var(--wash);
+  color: var(--blue);
+  border-radius: 14px;
+  font-size: 13px;
+}
+.startTip,
+.estimate > div {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.startTip button {
+  min-height: 36px;
+}
+.startTip button:last-child {
+  margin-inline-start: auto;
+  width: 36px;
+}
+.estimate > div {
+  justify-content: space-between;
+}
+.estimate {
+  gap: 8px;
+}
+.tour > svg {
+  color: var(--blue);
+}
+.tour .row {
+  justify-content: space-between;
+}
+.burst {
+  position: fixed;
+  left: 50%;
+  bottom: 95px;
+  pointer-events: none;
+  z-index: 8;
+}
+.burst i {
+  position: absolute;
+  width: 8px;
+  height: 12px;
+  border-radius: 3px;
+  background: var(--action);
+  opacity: 0;
+  animation: floatPrize 0.95s ease-out;
+}
+.burst i:nth-child(2n) {
+  background: #ffbd3b;
+}
+.burst i:nth-child(3n) {
+  background: #2accae;
+}
+@keyframes floatPrize {
+  0% {
+    transform: translate(0, 0);
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  to {
+    transform: translate(var(--x), var(--y)) rotate(220deg);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .burst {
+    display: none;
+  }
+}

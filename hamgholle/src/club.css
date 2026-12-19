@@ -1,0 +1,851 @@
+/* Bidirectional text and navigation */
+.shell {
+  direction: rtl;
+  text-align: start;
+}
+.shell bdi,
+code {
+  unicode-bidi: isolate;
+}
+.shell :is(input, textarea)[dir="auto"],
+.shell :is(p, bdi)[dir="auto"] {
+  text-align: start;
+}
+.shell :is(input, textarea)[dir="ltr"],
+.auth input[dir="ltr"] {
+  text-align: left;
+}
+.shell input[inputmode="numeric"],
+.auth input[inputmode="numeric"] {
+  direction: ltr;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+input[type="password"] {
+  direction: ltr;
+  text-align: left;
+}
+input[type="password"]::placeholder,
+input[inputmode="numeric"]::placeholder {
+  direction: rtl;
+  text-align: right;
+}
+input,
+textarea,
+button,
+select {
+  max-width: 100%;
+}
+h1,
+h2,
+h3,
+.record,
+.visitor,
+.person,
+.story,
+.source,
+header,
+.by,
+bdi,
+.panel,
+.hint {
+  overflow-wrap: anywhere;
+}
+select {
+  min-width: 0;
+}
+main :is(.between, .row) > :where(div, span, strong) {
+  min-width: 0;
+}
+aside {
+  inset-inline-start: 0;
+  inset-inline-end: auto;
+  border-inline-end: 1px solid var(--line);
+  padding-block: 19px;
+}
+aside nav {
+  margin-block-start: 20px;
+  gap: 3px;
+}
+aside nav button,
+aside .sidebase > button {
+  text-align: start;
+  min-height: 44px;
+  padding-block: 9px;
+}
+aside .sidebase {
+  padding-block-start: 19px;
+}
+.focus [dir="ltr"],
+.timer strong,
+.roomSky bdi {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-variant-numeric: tabular-nums;
+}
+.timer strong {
+  letter-spacing: 2px;
+}
+input:focus-visible,
+select:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline-offset: 3px;
+}
+.campLink,
+.campInvite,
+.campLinks,
+.clubNav,
+.gold,
+.leagueBadge,
+.questIcon,
+.levels > div,
+.roomSky,
+.attendee,
+.campLinks b {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.campLink {
+  justify-content: space-between;
+  padding: 12px 16px 12px 24px;
+  background: linear-gradient(
+    120deg,
+    light-dark(#fff, var(--panel)),
+    light-dark(#fff8ef, #423545)
+  );
+  border: 1px solid light-dark(#f2e4cb, var(--line));
+  border-radius: 18px;
+  gap: 18px;
+}
+.campInvite {
+  text-align: start;
+  gap: 15px;
+  justify-content: flex-start;
+  flex: 1;
+  min-width: 0;
+}
+.campInvite small,
+.campLinks small,
+.mission small,
+.growing small {
+  display: block;
+  margin-top: 3px;
+}
+.campInvite > svg {
+  margin-inline-start: auto;
+  color: var(--quiet);
+}
+.campInvite .habitat {
+  width: 93px;
+  height: 71px;
+  border-radius: 13px;
+  flex-shrink: 0;
+}
+.campLinks {
+  gap: 4px;
+}
+.campLinks button {
+  display: block;
+  padding-inline: 17px;
+  border-inline-start: 1px solid light-dark(#ece5dd, var(--line));
+}
+.campLinks button:hover,
+.campInvite:hover {
+  color: var(--blue);
+}
+.campLinks b {
+  font-size: 14px;
+  gap: 6px;
+  white-space: nowrap;
+  color: light-dark(#117963, #77e3c7);
+}
+.gold {
+  font-weight: 800;
+  gap: 6px;
+  white-space: nowrap;
+  color: light-dark(#90500e, #ffd58c);
+  font-size: 14px;
+}
+.gold span {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: linear-gradient(150deg, light-dark(#ffe58a, #423545), #ffb22a);
+  color: light-dark(#af6218, #ffd58c);
+  width: 21px;
+  height: 21px;
+  font-size: 14px;
+  box-shadow:
+    inset 0 0 0 2px #f7ac2a,
+    0 2px 0 #cb7213;
+  line-height: 1;
+}
+.leagueBadge {
+  font-size: 14px;
+  gap: 6px;
+  font-weight: 800;
+}
+.tier0 {
+  --tier: #91491b;
+  --tone: #fff2e8;
+}
+.tier1 {
+  --tier: #536886;
+  --tone: #eef3fb;
+}
+.tier2 {
+  --tier: #9c5a00;
+  --tone: #fff5d8;
+}
+.tier3 {
+  --tier: #5243be;
+  --tone: #f1edff;
+}
+.leagueBadge,
+.levels > div {
+  color: var(--tier);
+}
+.habitat {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(#b6e0ff, #f6fcff 76%);
+  border-radius: 15px;
+  height: 226px;
+  display: grid;
+  place-items: center;
+  --hill: #87ccb2;
+  --ground: #4b9d84;
+  --distant: #9ebbe3;
+}
+.habitat.night {
+  background: linear-gradient(150deg, #14204e, #4a479d 72%, #edb6bb);
+  --hill: #353f82;
+  --ground: #232854;
+  --distant: #6c64af;
+}
+.habitat.sunset {
+  background: linear-gradient(160deg, #fa8890, #ffbc85 50%, #ffe3bb);
+  --hill: #a36179;
+  --ground: #714865;
+  --distant: #d47a79;
+}
+.habitat:before,
+.habitat:after,
+.ridge {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--distant);
+  clip-path: polygon(
+    0 40%,
+    9% 27%,
+    15% 44%,
+    20% 37%,
+    35% 66%,
+    59% 64%,
+    76% 44%,
+    81% 51%,
+    92% 26%,
+    100% 40%,
+    100% 100%,
+    0 100%
+  );
+}
+.habitat:after {
+  background: var(--ground);
+  clip-path: ellipse(78% 23% at 43% 102%);
+}
+.ridge {
+  background: var(--hill);
+  clip-path: polygon(
+    0 53%,
+    27% 66%,
+    47% 59%,
+    63% 69%,
+    100% 51%,
+    100% 100%,
+    0 100%
+  );
+}
+.habitat .orb {
+  position: absolute;
+  left: 18%;
+  top: 13%;
+  background: #fff4c4;
+  border-radius: 50%;
+  height: 23%;
+  aspect-ratio: 1;
+  box-shadow: 0 0 0 10px #fff4bc31;
+  z-index: -1;
+}
+.night .orb {
+  background: light-dark(#fffbec, #423545);
+  box-shadow: 0 0 21px #fffef9;
+}
+.spark {
+  position: absolute;
+  color: #fff;
+  font-size: 19px;
+  font-style: normal;
+  line-height: 1;
+}
+.s1 {
+  left: 10%;
+  top: 38%;
+}
+.s2 {
+  right: 25%;
+  top: 22%;
+  font-size: 27px;
+}
+.s3 {
+  right: 14%;
+  top: 9%;
+  font-size: 15px;
+}
+.fandogh {
+  position: absolute;
+  height: 95%;
+  width: 100%;
+  bottom: 0;
+  transform-origin: center 91%;
+  transform: scale(var(--fox-size));
+}
+.fandogh img,
+.fandogh svg {
+  position: absolute;
+  inset: 0;
+  object-fit: contain;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.clubNav {
+  gap: 5px;
+  background: light-dark(#e9edf6, #273550);
+  border-radius: 16px;
+  padding: 6px;
+  justify-content: space-between;
+}
+.clubNav button {
+  color: light-dark(#53607b, var(--quiet));
+  min-height: 44px;
+  flex: 1;
+  gap: 8px;
+  padding: 7px 4px;
+  font-size: 14px;
+  border-radius: 12px;
+  white-space: nowrap;
+}
+.clubNav button[aria-pressed="true"] {
+  color: var(--blue);
+  background: light-dark(#fff, var(--panel));
+  box-shadow: 0 2px 7px #253e7812;
+  font-weight: 800;
+}
+.clubNav button:hover {
+  color: var(--blue);
+}
+.clubDuo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gap);
+}
+.growing .between {
+  margin-block-start: 20px;
+}
+.growing progress {
+  margin-block: 14px 9px;
+}
+.missions > p {
+  min-height: 54px;
+}
+.dayCount {
+  font-size: 13px;
+  background: light-dark(#edf2ff, #273550);
+  padding: 5px 12px;
+  border-radius: 11px;
+  color: var(--blue);
+  font-weight: 700;
+}
+.mission {
+  width: 100%;
+  display: flex;
+  text-align: start;
+  gap: 15px;
+  border-block-start: 1px solid var(--line);
+  padding-block: 22px;
+}
+.mission > span:nth-child(2) {
+  flex: 1;
+}
+.mission progress {
+  margin-top: 8px;
+  height: 6px;
+}
+.questIcon {
+  width: 45px;
+  height: 45px;
+  border-radius: 15px;
+  background: light-dark(#f1ecff, #273550);
+  color: light-dark(#7753cc, #b3c4ff);
+}
+.mission.success .questIcon {
+  color: light-dark(#078065, #77e3c7);
+  background: light-dark(#e0f8ee, #263e43);
+}
+.mission.success progress::-webkit-progress-value {
+  background: #12ab88;
+}
+.mission > svg {
+  color: var(--quiet);
+}
+.missions .link {
+  margin-top: 16px;
+}
+.wallet {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+.wallet .habitat {
+  height: 124px;
+  width: 205px;
+  flex-shrink: 0;
+}
+.wallet > div:last-child {
+  flex: 1;
+}
+.wallet p {
+  margin-block: 8px;
+}
+.shopGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
+}
+.shopGrid .product {
+  padding: 16px;
+}
+.product .habitat {
+  height: 155px;
+}
+.product .between {
+  margin-top: 14px;
+  flex-wrap: wrap;
+  gap: 5px;
+  font-size: 14px;
+}
+.product .gold {
+  font-size: 13px;
+}
+.product button {
+  margin-top: 14px;
+}
+dialog .habitat {
+  margin-block: 14px;
+}
+.levels {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-block: 26px 19px;
+}
+.levels > div {
+  flex-direction: column;
+  gap: 5px;
+  background: var(--tone);
+  padding: 18px 8px;
+  border-radius: 15px;
+  position: relative;
+}
+.levels .achieved {
+  box-shadow: 0 0 0 2px var(--tier);
+}
+.levels .achieved:before {
+  content: "✓";
+  position: absolute;
+  inset-inline-start: 7px;
+  top: 6px;
+  font-weight: 900;
+}
+.levels small {
+  color: inherit;
+}
+.leagueHead .switch button {
+  padding-inline: 16px;
+  white-space: nowrap;
+}
+.race form {
+  display: flex;
+  gap: 10px;
+}
+.race select {
+  font-size: 14px;
+  padding: 10px 15px;
+  appearance: auto;
+  flex: 1;
+}
+.raceActions {
+  margin-top: 17px;
+}
+.duel .between {
+  flex-wrap: wrap;
+}
+.raceScore {
+  margin-block: 12px;
+  display: grid;
+  grid-template-columns: minmax(88px, 24%) 1fr 32px;
+}
+.raceScore:last-of-type progress::-webkit-progress-value {
+  background: #0aa884;
+}
+.roomSky {
+  background:
+    radial-gradient(ellipse at 90% 128%, #5171ce 0 35%, transparent 35.4%),
+    radial-gradient(ellipse at 15% 140%, #4658b2 0 44%, transparent 44.4%),
+    linear-gradient(130deg, #25235c, #425ada 74%, #9692f4);
+  border-radius: 19px;
+  flex-direction: column;
+  text-align: center;
+  gap: 10px;
+  padding: 32px 14px;
+  color: white;
+}
+.roomSky bdi {
+  font-weight: 820;
+  font-size: 52px;
+  line-height: 1.45;
+}
+.roomSky .primary {
+  background: #fff;
+  color: #283caa;
+}
+.roomToggle {
+  font-size: 14px;
+  text-align: start;
+  line-height: 1.8;
+}
+.focusRoom .roomToggle {
+  margin: 18px 0 6px;
+}
+.focusRoom h3 {
+  font-size: 16px;
+  margin-top: 23px;
+}
+.attendee {
+  gap: 12px;
+  padding-block: 14px;
+  border-top: 1px solid var(--line);
+  justify-content: start;
+}
+.attendee small {
+  margin-inline-start: auto;
+  white-space: nowrap;
+  color: light-dark(#117963, #77e3c7);
+}
+.mobileDock {
+  display: none;
+}
+@media (max-width: 1200px) {
+  .campLinks button {
+    padding-inline: 10px;
+  }
+  .campInvite {
+    gap: 9px;
+  }
+  .campLink {
+    padding: 11px;
+    gap: 12px;
+  }
+  .clubNav button {
+    font-size: 13px;
+  }
+  .campInvite .habitat {
+    width: 75px;
+  }
+}
+@media (max-width: 900px) {
+  .shopGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .clubNav button {
+    flex-direction: column;
+    gap: 4px;
+    font-size: 13px;
+  }
+  .campInvite small,
+  .campLinks small {
+    font-size: 12px;
+  }
+}
+@media (max-width: 760px) {
+  .clubDuo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .campLink {
+    flex-direction: column;
+    gap: 12px;
+  }
+  .campInvite,
+  .campLinks {
+    width: 100%;
+  }
+  .campLinks button {
+    flex: 1;
+  }
+  .campLinks button:first-child {
+    border: 0;
+  }
+  .campLinks {
+    border-top: 1px solid light-dark(#f2e6d4, var(--line));
+    padding-top: 10px;
+  }
+  .campInvite .habitat {
+    width: 95px;
+  }
+  .wallet,
+  .leagueHead > .between {
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  .wallet .habitat {
+    width: 100%;
+    height: 150px;
+  }
+  .levels {
+    gap: 7px;
+  }
+  .levels > div {
+    padding: 16px 2px;
+    font-size: 13px;
+  }
+  .levels small {
+    font-size: 11px;
+  }
+  .levels .achieved:before {
+    inset-inline-start: 4px;
+    top: 2px;
+  }
+  .clubNav {
+    gap: 2px;
+    padding: 4px;
+  }
+  .clubNav button {
+    font-size: 12px;
+    white-space: normal;
+    min-height: 65px;
+    padding-inline: 3px;
+    line-height: 1.5;
+  }
+  .dailyShort {
+    gap: 8px;
+  }
+  main {
+    padding-bottom: calc(95px + env(safe-area-inset-bottom));
+  }
+  .mobileDock {
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    background: light-dark(white, var(--panel));
+    border-top: 1px solid var(--line);
+    z-index: 2;
+    box-shadow: 0 -5px 20px #28396008;
+    padding: 7px 5px calc(5px + env(safe-area-inset-bottom));
+  }
+  .mobileDock button {
+    flex: 1;
+    min-height: 50px;
+    font-size: 12px;
+    font-weight: 550;
+    gap: 3px;
+    flex-direction: column;
+    color: light-dark(#586881, var(--quiet));
+  }
+  .mobileDock button svg {
+    width: 21px;
+    height: 21px;
+  }
+  .mobileDock button[aria-current="page"] {
+    color: var(--blue);
+    font-weight: 850;
+  }
+  .toast {
+    bottom: calc(84px + env(safe-area-inset-bottom));
+    z-index: 5;
+  }
+  .growing .habitat {
+    height: 195px;
+  }
+  .timer .switch button {
+    font-size: 12px;
+    padding: 7px 3px;
+  }
+  .roomSky bdi {
+    font-size: 42px;
+  }
+  .roomSky h2 {
+    font-size: 17px;
+  }
+  .product .habitat {
+    height: 119px;
+  }
+  .shopGrid .panel.product {
+    padding: 11px;
+  }
+  .product .between {
+    display: grid;
+    align-items: start;
+    justify-items: start;
+    min-height: 49px;
+  }
+  .product button {
+    font-size: 13px;
+    white-space: normal;
+    padding: 8px 6px;
+  }
+  .product .spark,
+  .campInvite .spark {
+    display: none;
+  }
+  input:not([type="checkbox"]),
+  textarea {
+    font-size: 16px;
+  }
+}
+@media (max-width: 485px) {
+  .clubNav button {
+    font-size: 11.5px;
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 68px;
+  }
+  .campLinks button {
+    padding-inline: 4px;
+  }
+  .campInvite {
+    gap: 10px;
+  }
+  .campInvite .habitat {
+    width: 82px;
+  }
+  .shopGrid .habitat {
+    height: 101px;
+  }
+  .product .between {
+    font-size: 13px;
+  }
+  .product .gold {
+    font-size: 12px;
+  }
+  .race form {
+    flex-direction: column;
+  }
+  .race select {
+    width: 100%;
+  }
+  .leagueHead .switch {
+    flex: 1 0 100%;
+  }
+  .roomToggle {
+    font-size: 13px;
+  }
+  .bar > span {
+    font-size: 11px;
+  }
+  .bar:last-child > span {
+    inset-inline-end: -8px;
+  }
+  .bar:first-child > span {
+    inset-inline-start: -8px;
+  }
+  .chartsub span {
+    font-size: 11px;
+  }
+  .chartsub strong {
+    font-size: 14px;
+  }
+  .campLinks .gold,
+  .campLinks b {
+    font-size: 13px;
+  }
+  .campLinks small {
+    font-size: 11.5px;
+  }
+  .tools .focus {
+    gap: 4px;
+  }
+  .tools .focus span {
+    font-size: 12px;
+  }
+  header .tools {
+    flex-shrink: 0;
+  }
+  header h2 {
+    font-size: 16px;
+  }
+  .record.row {
+    flex-wrap: wrap;
+  }
+  .kpi .kv {
+    white-space: normal;
+  }
+  .by {
+    text-align: start;
+  }
+}
+@media (max-width: 365px) {
+  .clubNav button {
+    font-size: 11px;
+  }
+  .campInvite .habitat {
+    width: 70px;
+  }
+  .levels small {
+    font-size: 10px;
+  }
+  .campInvite small {
+    font-size: 11px;
+  }
+  .tools .focus:has(span:not(.desktop)) svg {
+    display: none;
+  }
+  .stack > .panel .source div:nth-child(2) {
+    min-width: 0;
+  }
+  .timer .row {
+    flex-wrap: wrap;
+  }
+}
+.shell :is(.hint, .error, article, .panel) :is(p, bdi, code) {
+  overflow-wrap: anywhere;
+}
+.shell .record bdi {
+  display: inline;
+}
+.shell [dir="auto"]::placeholder {
+  direction: rtl;
+  text-align: start;
+}
+.shell .roomToggle input {
+  flex: none;
+}
+@media (max-width: 365px) {
+  .clubNav button {
+    line-height: 1.45;
+  }
+  .primary {
+    padding-inline: 12px;
+  }
+  .avatars {
+    gap: 8px;
+  }
+}

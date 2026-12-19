@@ -1,0 +1,341 @@
+.dayShort {
+  display: none;
+}
+.journeyTabs {
+  background: light-dark(#e9eef9, #273550);
+  padding: 5px;
+  border-radius: 16px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+}
+.journeyTabs button {
+  border-radius: 12px;
+  min-height: 44px;
+  font-size: 14px;
+  color: light-dark(#52617e, var(--quiet));
+}
+.journeyTabs button[aria-pressed="true"] {
+  color: var(--blue);
+  background: light-dark(white, var(--panel));
+  box-shadow: 0 2px 7px #32467510;
+  font-weight: 800;
+}
+.journeyTitle {
+  flex-wrap: wrap;
+}
+.journeyTitle h2,
+.myTeam h2 {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.journeyTitle span,
+.tripInfo strong {
+  font-size: 13px;
+  background: light-dark(#e4f8ef, #263e43);
+  color: light-dark(#006b55, #77e3c7);
+  border-radius: 10px;
+  padding: 5px 12px;
+}
+.routeLayout {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: 1.85fr 1fr;
+  align-items: center;
+  gap: 24px;
+}
+.mountainView {
+  min-width: 0;
+  position: relative;
+  aspect-ratio: 2;
+  min-height: 265px;
+  width: 100%;
+}
+.mountainView > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 17px;
+}
+.tripStop {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+}
+.tripStop span {
+  display: grid;
+  place-items: center;
+  border-radius: 100%;
+  width: 34px;
+  height: 34px;
+  font-weight: 900;
+  background: light-dark(white, var(--panel));
+  color: light-dark(#294072, #b3c4ff);
+  box-shadow:
+    0 3px 0 #9fb2ce,
+    0 5px 10px #18336b38;
+}
+.tripStop.tripDone span {
+  background: #007661;
+  color: white;
+  border: 3px solid light-dark(#fff, var(--line));
+  box-shadow: 0 3px 0 #005555;
+}
+.tripStop[aria-pressed="true"] span {
+  background: #394fee;
+  color: white;
+  border: 3px solid light-dark(white, var(--line));
+  box-shadow:
+    0 0 0 6px #ffffffa1,
+    0 4px 12px #202f6c77;
+  width: 41px;
+  height: 41px;
+}
+.tripStop:hover span {
+  transform: scale(1.08);
+}
+.tripInfo,
+.myTeam,
+.recap,
+.teamIntro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 13px;
+}
+.tripInfo h2 {
+  font-size: 24px;
+}
+.tripInfo p,
+.teamIntro p,
+.recap p,
+.otherTeams p {
+  margin: 0;
+}
+.hikers,
+.teamAction,
+.weekSave,
+.hikers span {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.hikers span {
+  background: var(--bg);
+  padding: 6px 10px;
+  border-radius: 22px;
+  gap: 6px;
+}
+.myTeam small {
+  flex-shrink: 0;
+}
+.teamIntro form,
+.otherTeams {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+}
+.teamIntro form {
+  grid-template-columns: minmax(0, 1fr) 150px auto;
+  align-items: end;
+}
+.teamIntro label {
+  display: grid;
+  gap: 7px;
+}
+.teamIntro :is(input, select) {
+  min-width: 0;
+  width: 100%;
+  height: 46px;
+  margin: 0;
+}
+.teamAction:not(:empty) {
+  margin-top: 10px;
+}
+.tripMedal {
+  text-align: center;
+  background: linear-gradient(
+    160deg,
+    var(--shade),
+    light-dark(white, var(--panel)) 85%
+  );
+  --shade: #fff1d1;
+  --jewel: #a44b02;
+}
+.tripMedal1 {
+  --shade: #d9f3ff;
+  --jewel: #1767c3;
+}
+.tripMedal2 {
+  --shade: #ece0ff;
+  --jewel: #7734c7;
+}
+.tripMedal > span {
+  margin: 0 auto 14px;
+  display: grid;
+  place-items: center;
+  width: 78px;
+  height: 82px;
+  background: linear-gradient(
+    135deg,
+    var(--jewel) 53%,
+    color-mix(in srgb, var(--jewel), light-dark(white, var(--panel)) 22%) 53%
+  );
+  clip-path: polygon(50% 0, 96% 23%, 96% 76%, 50% 100%, 4% 76%, 4% 23%);
+  color: white;
+}
+.tripMedal b {
+  color: var(--jewel);
+  font-size: 14px;
+}
+.tripMedal progress {
+  margin: 16px 0 7px;
+}
+.tripMedal progress::-webkit-progress-value {
+  background: var(--jewel);
+}
+.recap {
+  max-width: 850px;
+  width: 100%;
+  margin: auto;
+  gap: 18px;
+}
+.weekNav h2 {
+  text-align: center;
+}
+.weekTop {
+  background: linear-gradient(115deg, #4167f4, #323ec0);
+  color: white;
+  border-radius: 15px;
+  padding: 20px;
+}
+.weekTop h2 {
+  font-size: 24px;
+}
+.weekBars {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  margin-top: 12px;
+}
+.weekBars div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: end;
+  gap: 6px;
+  min-height: 95px;
+}
+.weekBars i {
+  border-radius: 8px 8px 3px 3px;
+  width: min(42px, 60%);
+  background: #5973f2;
+}
+.weekBars .peakDay i {
+  background: #07816b;
+}
+.weekBars span {
+  font-size: 13px;
+}
+.weekSave {
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+}
+@media (max-width: 1150px) {
+  .routeLayout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tripInfo {
+    gap: 10px;
+  }
+  .tripInfo .primary {
+    justify-self: start;
+  }
+}
+@media (max-width: 750px) {
+  .otherTeams,
+  .teamIntro form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .journeyTabs button {
+    font-size: 13px;
+    gap: 5px;
+  }
+  .weekBars span {
+    font-size: 11px;
+  }
+  .recap .weekBars b {
+    font-size: 12px;
+  }
+}
+@media (max-width: 560px) {
+  .journeyTabs {
+    grid-template-columns: 1fr 1fr;
+  }
+  .mountainView {
+    min-height: 205px;
+    aspect-ratio: 1.55;
+  }
+  .alpine,
+  .recap {
+    padding: 13px;
+  }
+  .routeLayout {
+    gap: 16px;
+  }
+  .tripInfo .primary {
+    justify-self: stretch;
+  }
+  .weekBars span {
+    font-size: 10px;
+    line-height: 1.4;
+    text-align: center;
+  }
+  .weekNav h2 {
+    font-size: 15px;
+  }
+  .weekTop h2 {
+    font-size: 20px;
+  }
+  .journeyTitle h2 {
+    font-size: 16px;
+  }
+  .weekTop {
+    padding: 14px;
+    font-size: 13px;
+  }
+  .weekSave {
+    justify-content: center;
+  }
+  .weekBars span {
+    font-size: 12px;
+  }
+  .weekBars .dayLong {
+    display: none;
+  }
+  .weekBars .dayShort {
+    display: inline;
+  }
+}
+.quickTrip {
+  display: none;
+}
+@media (max-width: 485px) {
+  .quickTrip {
+    display: flex;
+    justify-content: flex-start;
+    background: light-dark(#e7efff, #273550);
+    color: light-dark(#2647be, #b3c4ff);
+    min-height: 44px;
+    border-radius: 12px;
+    font-size: 13px;
+    padding: 8px 12px;
+    text-align: start;
+  }
+  .quickTrip svg:last-child {
+    margin-inline-start: auto;
+  }
+}
